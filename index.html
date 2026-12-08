@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>广场 · 视觉北化 Visual BUCT（功能原型预览）</title>
+  <link rel="icon" type="image/png" href="./public/assets/favicon.png" />
+  <style>
+    :root {
+      --ink-950: #1a1f2e;
+      --ink-900: #2d3445;
+      --ink-850: #3d4558;
+      --ink-800: #4e566b;
+      --ink-700: #5f687e;
+      --ink-600: #747d92;
+      --ink-500: #8b93a5;
+      --ink-400: #a2a9b8;
+      --ink-300: #bfc5d0;
+      --ink-200: #d6dae2;
+      --ink-100: #e8ecf2;
+      --ink-50: #f4f6f9;
+      --buct-900: #002244;
+      --buct-800: #003055;
+      --buct-700: #003d6b;
+      --buct-600: #0056a6;
+      --buct-500: #0a6ec7;
+      --buct-400: #2d8de0;
+      --buct-300: #5aa8e8;
+      --buct-200: #a3d2f5;
+      --buct-100: #dceefb;
+      --gold-500: #b87030;
+      --gold-300: #d4a055;
+      --gold-text: #b87030;
+      --surface-page: #f4f6f9;
+      --surface-page-deep: #eef1f6;
+      --surface-card: #fffffff5;
+      --surface-card-solid: #ffffff;
+      --surface-elevated: #ffffff;
+      --surface-sunken: #eef1f6;
+      --surface-glass: #f4f6f9e0;
+      --surface-bar: #ffffffd9;
+      --surface-stage: #ffffff;
+      --surface-inset: #f8fafcd9;
+      --surface-hover: #0056a60d;
+      --surface-selected: #0056a617;
+      --surface-inverse: #1a1f2e;
+      --text-primary: #1a1f2e;
+      --text-secondary: #4e566b;
+      --text-muted: #8b93a5;
+      --text-faint: #00000047;
+      --text-inverse: #ffffff;
+      --border-subtle: #00224414;
+      --border-strong: #00224424;
+      --border-card: #0056a61a;
+      --brand-text: #0056a6;
+      --danger: #d03050;
+      --danger-soft: #d0305014;
+      --success: #18a058;
+      --success-soft: #18a05814;
+      --warning: #d48806;
+      --warning-soft: #d4880614;
+      --info: #2080f0;
+      --info-soft: #2080f014;
+      --focus-ring: #2d8de0;
+      --shadow-card: 0 10px 28px #0022440f;
+      --shadow-float: 0 12px 28px #0022441f;
+      --shadow-control: 0 6px 20px #1a1f2e1f;
+      --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Times New Roman", serif;
+      --font-body: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--surface-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 10px 32px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--ink-100);
+    }
+
+    .nav-inner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .nav-logo-img {
+      height: 38px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-950);
+      position: relative;
+      padding: 4px 0;
+      opacity: 0.55;
+      white-space: nowrap;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      color: var(--ink-600);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--buct-500);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-action-btn:hover {
+      background: var(--buct-600);
+      transform: translateY(-1px);
+    }
+
+    .public-layout {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 10px 14px;
+      }
+      .nav-logo-img {
+        height: 26px;
+      }
+      .nav-links {
+        position: static;
+        transform: none;
+        gap: 14px;
+      }
+      .nav-link {
+        font-size: 14px;
+      }
+      .nav-action-btn {
+        padding: 5px 11px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-actions {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./public/inject.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="public-layout">
+      <header class="nav scrolled">
+        <div class="nav-inner">
+          <a
+            class="nav-logo"
+            href="https://tkjs.buct.edu.cn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-vb-external="1"
+            aria-label="访问视觉北化原站"
+          >
+            <img class="nav-logo-img" src="./public/assets/logo.png" alt="视觉北化 Visual BUCT" />
+          </a>
+          <nav class="nav-links" aria-label="主导航">
+            <a class="nav-link" href="https://tkjs.buct.edu.cn/" target="_blank" rel="noopener noreferrer" data-vb-external="1">首页</a>
+            <a class="nav-link" href="https://tkjs.buct.edu.cn/gallery" target="_blank" rel="noopener noreferrer" data-vb-external="1">探索</a>
+          </nav>
+          <div class="nav-actions">
+            <a class="nav-action-btn" href="https://tkjs.buct.edu.cn/" target="_blank" rel="noopener noreferrer" data-vb-external="1">访问原站 ↗</a>
+          </div>
+        </div>
+      </header>
+      <main class="public-main"></main>
+    </div>
+  </div>
+
+  <script>
+    window.__VB_STANDALONE__ = true;
+  </script>
+  <script src="./public/static-photos.js"></script>
+  <script src="./public/square-data.js"></script>
+  <script src="./public/inject.js"></script>
+</body>
+</html>
